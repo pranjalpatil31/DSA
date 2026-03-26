@@ -46,7 +46,7 @@ public class SlidingWindowMaximumofK {
                 //if NGE is inside window -> go to NGE
                 j = nge[j];
            } 
-           System.out.println(a[j]);
+           System.out.println("Sliding Window Maximum K array : " + a[j]);
         }
 
     }
