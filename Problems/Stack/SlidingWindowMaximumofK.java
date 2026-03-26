@@ -43,7 +43,7 @@ public class SlidingWindowMaximumofK {
             j=i;    //if j remains behind only 
            }
            while (nge[j] < i+k) {
-                //if NGE is inside window -> go to NGE
+                // As long as the next greater element of current index j is inside the window, keep jumping to it.
                 j = nge[j];
            } 
            System.out.println("Sliding Window Maximum K array : " + a[j]);
