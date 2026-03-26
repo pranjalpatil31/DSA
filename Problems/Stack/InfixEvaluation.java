@@ -74,8 +74,9 @@ public class InfixEvaluation {
             return 1;
         } else if(operator == '*' || operator == '/') {
             return 2;
-        } 
-        return 0;
+        } else {
+            return 0;
+        }
     }
 
     public static int operations(int value1, int value2, int operator ) {
@@ -87,8 +88,9 @@ public class InfixEvaluation {
             return value1 * value2;
         } else if(operator == '/') {
             return value1 / value2;
+        } else {
+            return 0;
         }
-        return 0;
     }
         
 }
