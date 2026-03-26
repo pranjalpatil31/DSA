@@ -1,3 +1,5 @@
+//left to right approach , pop small element index and push become answer ,  position of value not value 
+
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.util.Stack;

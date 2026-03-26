@@ -1,3 +1,5 @@
+//right to left approach start from last elemnets and pop smaller element and push it into stack
+
 import java.io.*;
 import java.util.*;
 public class NextGraterElementOnRight {
