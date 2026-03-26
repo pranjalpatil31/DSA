@@ -27,7 +27,7 @@ public class LargeAreaHistogram {
         rightBoundry[a.length - 1] = a.length; //rightboundry - leftboundry = all elements of array (7-(-1)-1 = 6 when n =6)
         for(int i = a.length - 2; i >= 0; i--){
             //pop large element from stack
-            while (st.size() > 0 && a[i] < a[st.peek()]) {
+            while (st.size() > 0 && a[i] <= a[st.peek()]) {
                 st.pop();
             }
             if(st.size() == 0){
@@ -45,7 +45,7 @@ public class LargeAreaHistogram {
         leftBoundry[0] = -1; //rightboundry - leftboundry = all elements of array (7-(-1)-1 = 6 when n =6)
         for(int i = 1; i < a.length; i++) {
             //pop large element from stack
-            while (st.size() > 0 && a[i] < a[st.peek()]) {
+            while (st.size() > 0 && a[i] <= a[st.peek()]) {
                 st.pop();
             }
             if(st.size() == 0){
@@ -59,7 +59,7 @@ public class LargeAreaHistogram {
         int maxArea = 0;
         for(int i = 0; i < a.length; i++) {
             int width = rightBoundry[i] - leftBoundry[i] - 1;
-            int area = a[i] * width;
+            int area = a[i] * width; //a[i] = height
             if(area > maxArea) {
                 maxArea = area;
             }
