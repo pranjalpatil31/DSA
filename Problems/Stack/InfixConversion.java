@@ -34,32 +34,12 @@ public class InfixConversion {
                 prefix.push(ch + "");
             } else if (ch == ')') {
                 while (operator.peek() != '(') {
-                    char oprtr = operator.pop();
-
-                    String postV2 = postfix.pop();
-                    String postV1 = postfix.pop();
-                    String postV = postV1 + postV2 + oprtr;
-                    postfix.push(postV);
-
-                    String preV2 = prefix.pop();
-                    String preV1 = prefix.pop();
-                    String preV = oprtr + preV1 + preV2;
-                    prefix.push(preV);
+                    process(operator, postfix, prefix);
                 }
                 operator.pop();
             } else if (ch == '+' || ch == '-' || ch == '*' || ch == '/') {
                 while (operator.size() > 0 && operator.peek() != '(' && precedence(ch) <= precedence(operator.peek())) {
-                    char oprtr = operator.pop();
-
-                    String postV2 = postfix.pop();
-                    String postV1 = postfix.pop();
-                    String postV = postV1 + postV2 + oprtr;
-                    postfix.push(postV);
-
-                    String preV2 = prefix.pop();
-                    String preV1 = prefix.pop();
-                    String preV = oprtr + preV1 + preV2;
-                    prefix.push(preV);
+                    process(operator, postfix, prefix);
                 }
                 operator.push(ch);
             }
@@ -67,22 +47,26 @@ public class InfixConversion {
 
         // stack is not empty
         while (operator.size() > 0) {
-            char oprtr = operator.pop();
-
-            String postV2 = postfix.pop();
-            String postV1 = postfix.pop();
-            String postV = postV1 + postV2 + oprtr;
-            postfix.push(postV);
-
-            String preV2 = prefix.pop();
-            String preV1 = prefix.pop();
-            String preV = oprtr + preV1 + preV2;
-            prefix.push(preV);
+            process(operator, postfix, prefix);
         }
 
         System.out.println("PostFix Conversion : " + postfix.peek());
         System.out.println("PreFix Conversion : " + prefix.peek());
 
+    }
+
+    public static void process(Stack<Character> operator, Stack<String> postfix, Stack<String> prefix) {
+        char oprtr = operator.pop();
+
+        String postV2 = postfix.pop();
+        String postV1 = postfix.pop();
+        String postV = postV1 + postV2 + oprtr;
+        postfix.push(postV);
+
+        String preV2 = prefix.pop();
+        String preV1 = prefix.pop();
+        String preV = oprtr + preV1 + preV2;
+        prefix.push(preV);
     }
 
     public static int precedence(char operator) {
@@ -94,5 +78,6 @@ public class InfixConversion {
             return 0;
         }
     }
+
 
 }
