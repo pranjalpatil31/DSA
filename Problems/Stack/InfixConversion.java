@@ -9,7 +9,7 @@ public class InfixConversion {
     // ) ----> pop till (, pop 1 operator and 2 pre and post fix operand
     // operator = pop operator with >= priority till (, stack become empty, low
     // priority
-    // | |
+    // |    |
     // | v2 |
     // | v1 |
     // |____|
