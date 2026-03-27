@@ -29,10 +29,10 @@ public class CelebrityProblem {
 
         // Take matrix input row by row
         for (int i = 0; i < n; i++) {
-            String line = br.readLine(); // For each row, you enter a string like "010"
+            String row = br.readLine(); // For each row, you enter a string like "010"
             for (int j = 0; j < n; j++) {
                 // Convert string into numbers
-                arr[i][j] = line.charAt(j) - '0';
+                arr[i][j] = row.charAt(j) - '0';
             }
         }
         findCelebrity(arr);
