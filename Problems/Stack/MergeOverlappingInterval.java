@@ -4,14 +4,15 @@ import java.util.Arrays;
 import java.util.Stack;
 
 public class MergeOverlappingInterval {
+
     // n = no of time interval of meeting
     // pair of start and end time of meeting  separted by space
     // output ---->  merge meeting interval and print in increasing  order of start time
 
     //RULES
-    //Sort interval acoeding to start time
+    //Sort interval according to start time
     //push into stack
-    //check start of pushing element is > end of already pushed ---> MERGE 
+    //check start of pushing element is < end of already pushed ---> MERGE 
     // pop and put into stack 
     // and then pop to get in increasing order
 
@@ -43,9 +44,11 @@ public class MergeOverlappingInterval {
                 st.push(pairs[i]);
             } else {
                 Pair top = st.peek();
+                //start time of 2nd pair > = end time of 1st pair ---> PUSH 
                 if(pairs[i].startTime >= top.endTime) {
                     st.push(pairs[i]);
                 } else {
+                    //start time of 2nd pair < end time of 1st pair ---> MERGE  
                     top.endTime = Math.max(top.endTime, pairs[i].endTime);
                 }
             }
@@ -71,9 +74,9 @@ public class MergeOverlappingInterval {
             this.endTime = endTime;
         }
 
-        // this > other ----> return +ve value
+        // this > other ----> return +ve value (comes after)
         // this = other -----> return 0;
-        //this < other -----> return -ve value
+        //this < other -----> return -ve value (comes before)
         public int compareTo(Pair other) {
             if (this.startTime != other.startTime) {
                 return this.startTime - other.startTime;
