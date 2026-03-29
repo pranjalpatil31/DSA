@@ -38,5 +38,7 @@ public class swapgame2 {
         // Now the names of a and b are swapped
         // Swapping works here because we modify object properties, not references. 
         // Since both references point to the same objects, changes reflect outside the method.
+
+        //changes in heap memory, so changes are reflected outside the method.
     }
 }
