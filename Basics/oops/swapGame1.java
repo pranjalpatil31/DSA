@@ -25,8 +25,10 @@ public class swapGame1 {
     }
 
     public static void swap1(Person a, Person b) {
-        Person temp = a;
-        a = b;
-        b = temp;
+        Person temp = a;    // temp references the same object as a
+        a = b; //   a now references the same object as b
+        b = temp; //    b now references the same object as temp (which is the original object of a)
+        // This swap only changes the references a and b point to within this method, 
+        // but it does not affect the original references p1 and p2 in the main method.
     }
 }
