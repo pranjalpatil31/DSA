@@ -18,5 +18,10 @@ public class classesObjects {
         p2.name = "90";
         p2.age = 30;
         p2.sayHi();
+
+        Person p3 = p1; // p3 references the same object as p1
+        p3.name = "Shyam"; // This will change the name for both p1 and p3
+        p3.age = 20; // This will change the age for both p1 and p3
+        p1.sayHi(); // This will print "Hi, I am Shyam and I am 20 years old."
     }
 }
