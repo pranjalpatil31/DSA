@@ -30,5 +30,6 @@ public class swapGame1 {
         b = temp; //    b now references the same object as temp (which is the original object of a)
         // This swap only changes the references a and b point to within this method, 
         // but it does not affect the original references p1 and p2 in the main method.
+        // function ends here, so a and b go out of scope and the changes to their references do not affect p1 and p2.
     }
 }
