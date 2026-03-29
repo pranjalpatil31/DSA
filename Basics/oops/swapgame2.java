@@ -25,18 +25,18 @@ public class swapgame2 {
     }
 
     public static void swap1(Person a, Person b) {
-        int age = a.age;    // Store the age of a in a temporary variable
-        a.age = b.age; // Assign the age of b to a
-        b.age = age;        // Assign the age stored in the temporary variable to b
+
+        // You are swapping the data inside objects, not the references(objets).
+        int age = a.age;    // age = 25
+        a.age = b.age;     // Ram → 30
+        b.age = age;         // Shyam → 25
         // Now the ages of a and b are swapped
 
-        String name = a.name; // Store the name of a in a temporary variable
-        a.name = b.name;    // Assign the name of b to a
-        b.name = name;  // Assign the name stored in the temporary variable to b
+        String name = a.name; // "Ram"
+        a.name = b.name;    // Ram → Shyam
+        b.name = name;  // Shyam → Ram
         // Now the names of a and b are swapped
-        // This swap changes the properties of the objects that a and b reference,
-        // so it will affect the original objects p1 and p2 in the main method.
-        // function ends here, so a and b go out of scope, but the changes to the properties of the objects they reference will persist.
-        
+        // Swapping works here because we modify object properties, not references. 
+        // Since both references point to the same objects, changes reflect outside the method.
     }
 }
