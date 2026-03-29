@@ -24,12 +24,18 @@ public class swapGame1 {
         p2.sayHi();
     }
 
+    // Java does NOT pass objects directly.
+    // It passes a copy of the reference (address).
+
     public static void swap1(Person a, Person b) {
-        Person temp = a;    // temp references the same object as a
-        a = b; //   a now references the same object as b
-        b = temp; //    b now references the same object as temp (which is the original object of a)
-        // This swap only changes the references a and b point to within this method, 
-        // but it does not affect the original references p1 and p2 in the main method.
-        // function ends here, so a and b go out of scope and the changes to their references do not affect p1 and p2.
+        Person temp = a; // temp → Ram
+        a = b;          // a → Shyam
+        b = temp;       // b → Ram
+        // Only a and b are swapped, NOT p1 and p2. 
+        // Original p1 and p2 are untouched because a and b are just copies of the references to the original objects.
+        // After function ends, a and b are destroyed.
+
+        // Java uses pass-by-value, so object references are copied. 
+        // Swapping inside method only swaps local copies, not original objects.
     }
 }
