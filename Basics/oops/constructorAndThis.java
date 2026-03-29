@@ -6,6 +6,9 @@ public class constructorAndThis {
         //3. Constructor Firing happens and the object is initialized with default values (0 for int, null for String, etc.) if we do not provide any values.
         //4. Reference variable is assigned the address of the object in heap memory.
         //5. Object is ready to use.
+
+        // If you provide parameterized constructor, then you will not get default constructor. 
+        // If you want to have both default and parameterized constructor, then you need to define both of them in the class.
     
     public static class Person {
         int age;
