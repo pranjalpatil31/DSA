@@ -25,7 +25,7 @@ public class MinimumStack1 {
         }
 
         int pop() {
-            if(mainStackData.size() == 0) {
+            if(size() == 0) {
                 System.out.println("Stack underflow");
                 return -1;
             } else {
@@ -38,7 +38,7 @@ public class MinimumStack1 {
         }
 
         int top() {
-            if(mainStackData.size() == 0) {
+            if(size() == 0) {
                 System.out.println("Stack underflow");
                 return -1;
             } else {
