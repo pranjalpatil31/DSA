@@ -2,7 +2,6 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 
 public class BuildNormalStack {
-
     public static class customStack {
         int[] data;
         int top;
