@@ -4,22 +4,22 @@ import java.util.Stack;
 
 public class MinimumStack1 {
     public static class minStack {
-        Stack<Integer> mainStackData;
-        Stack<Integer> minStackData;
+        Stack<Integer> allData;
+        Stack<Integer> minData;
 
         public minStack() {
-            mainStackData = new Stack<>();
-            minStackData = new Stack<>();
+            allData = new Stack<>();
+            minData = new Stack<>();
         }
 
         int size() {
-           return mainStackData.size();
+           return allData.size();
         }
 
         void push(int val) {
-            mainStackData.push(val);
-            if(minStackData.size() == 0 || val <= minStackData.peek()) {
-                minStackData.push(val);
+            allData.push(val);
+            if(minData.size() == 0 || val <= minData.peek()) {
+                minData.push(val);
             }
 
         }
@@ -29,9 +29,9 @@ public class MinimumStack1 {
                 System.out.println("Stack underflow");
                 return -1;
             } else {
-                int val = mainStackData.pop();
-                if(val == minStackData.peek()) {
-                    minStackData.pop();
+                int val = allData.pop();
+                if(val == minData.peek()) {
+                    minData.pop();
                 }
                 return val;
             }
@@ -42,16 +42,16 @@ public class MinimumStack1 {
                 System.out.println("Stack underflow");
                 return -1;
             } else {
-                return mainStackData.peek();
+                return allData.peek();
             }
         }
 
         int min() {
-            if(minStackData.size() == 0) {
+            if(minData.size() == 0) {
                 System.out.println("Stack underflow");
                 return -1;
             } else {
-                return minStackData.peek();
+                return minData.peek();
             }
         }
     }
