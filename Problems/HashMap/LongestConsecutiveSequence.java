@@ -38,7 +38,7 @@ public class LongestConsecutiveSequence {
         System.out.println("Longest consecutive sequence: ");
 
         for(int i = 0; i < maxLen ; i++) {
-            System.out.println(maxStartPnt+i);
+            System.out.print(maxStartPnt+i);
         }
 
     }
