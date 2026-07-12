@@ -21,7 +21,7 @@ public class LongestConsecutiveSequence {
         }
         int maxStartPnt = 0;
         int maxLen = 0;
-        for(int val: arr) {
+        for(int val: map.keySet()) {
             if(map.get(val) == true) {
                 int tempLen = 1;
                 int tempStartPnt = val;
