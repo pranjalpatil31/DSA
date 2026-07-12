@@ -1,4 +1,5 @@
-import java.util.*;
+import java.util.Scanner;
+import java.util.HashMap;
 
 public class LongestConsecutiveSequence {  
     public static void main(String[] args) throws Exception {
