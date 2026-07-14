@@ -14,7 +14,7 @@ public class vowlesAndConsonatsCount {
                     consonants++;
                 }
             }
-            System.out.println("Vowels: " + vowels + ", Consonants: " + consonants);
         }
+        System.out.println("Vowels: " + vowels + ", Consonants: " + consonants);
     }
 }
