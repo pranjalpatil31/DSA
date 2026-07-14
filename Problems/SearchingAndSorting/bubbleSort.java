@@ -1,10 +1,15 @@
 import java.util.*;
 public class bubbleSort {
     public static void bubbleSort(int[] arr) {
+        boolean swapped = false;
         for(int iteration = 0; iteration < arr.length - 1; iteration++) {
             for(int j = 0; j < arr.length - iteration - 1; j++) {
                 if(arr[j] > arr[j+1]) {
                     swap(arr, j, j+1);
+                    swapped = true;
+                }
+                if(!swapped) {
+                    break;
                 }
             }
         }
