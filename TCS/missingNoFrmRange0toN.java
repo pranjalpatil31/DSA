@@ -16,5 +16,15 @@ public class missingNoFrmRange0toN {
         }
         int missNo = total - sum;
         System.out.println(missNo);
+
+
+        // int xor = 0;
+        // for(int i = 0; i <= n; i++) {
+        //     xor ^= i;
+        // }
+        // for(int num : arr) {
+        //     xor ^= num;
+        // }
+        // System.out.println(xor);
     }
 }
