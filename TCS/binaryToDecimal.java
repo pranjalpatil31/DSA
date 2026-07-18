@@ -10,7 +10,7 @@ public class binaryToDecimal {
             int digit = n % 10;
             n = n / 10;
             decNo = decNo + digit * power;
-            power = power * 10;
+            power = power * 2;
         }
         System.out.println(decNo);
     }
